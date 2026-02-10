@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Rate Session{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow rounded-3">
+                <div class="card-body p-5 text-center">
+                    <h3 class="fw-bold text-primary-custom mb-3">Rate Your Session</h3>
+                    <p class="text-muted mb-4">How was your learning experience with <strong>{{ session.teacher.username
+                            }}</strong> for
+                        <strong>{{ session.skill.name }}</strong>?
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-4">
+                            <label class="form-label fw-bold d-block">Rating</label>
+                            <div class="fs-2 text-warning" id="star-rating">
+                                <i class="bi bi-star text-secondary" data-value="1" style="cursor: pointer;"></i>
+                                <i class="bi bi-star text-secondary" data-value="2" style="cursor: pointer;"></i>
+                                <i class="bi bi-star text-secondary" data-value="3" style="cursor: pointer;"></i>
+                                <i class="bi bi-star text-secondary" data-value="4" style="cursor: pointer;"></i>
+                                <i class="bi bi-star text-secondary" data-value="5" style="cursor: pointer;"></i>
+                            </div>
+                            {{ form.rating }}
+                            {% if form.rating.errors %}
+                            <div class="text-danger small">{{ form.rating.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4 text-start">
+                            <label class="form-label fw-bold">Feedback</label>
+                            {{ form.feedback }}
+                            {% if form.feedback.errors %}
+                            <div class="text-danger small">{{ form.feedback.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Submit Feedback</button>
+                        </div>
+                    </form>
+
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const stars = document.querySelectorAll('#star-rating i');
+                            const ratingInput = document.querySelector('input[name="rating"]');
+
+                            stars.forEach(star => {
+                                star.addEventListener('click', function () {
+                                    const value = this.getAttribute('data-value');
+                                    ratingInput.value = value;
+
+                                    stars.forEach(s => {
+                                        if (s.getAttribute('data-value') <= value) {
+                                            s.classList.remove('bi-star', 'text-secondary');
+                                            s.classList.add('bi-star-fill');
+                                        } else {
+                                            s.classList.remove('bi-star-fill');
+                                            s.classList.add('bi-star', 'text-secondary');
+                                        }
+                                    });
+                                });
+                            });
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

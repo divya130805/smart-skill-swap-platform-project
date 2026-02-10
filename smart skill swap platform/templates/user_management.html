@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block title %}User Management{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-primary-custom">User Management</h2>
+            <p class="text-muted">Manage users, view profiles, and block accounts.</p>
+        </div>
+        <div>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <!-- User List -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-light border-0 py-3">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="mb-0 fw-bold">All Users (1,250)</h5>
+                </div>
+                <div class="col-md-6">
+                    <form class="d-flex bg-white rounded-pill border p-1">
+                        <input class="form-control border-0 rounded-pill ps-3 py-1 bg-transparent" type="search"
+                            placeholder="Search users by name or email" aria-label="Search">
+                        <button class="btn btn-sm btn-primary rounded-pill px-3" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="bg-light text-muted small text-uppercase">
+                        <tr>
+                            <th class="ps-4">User</th>
+                            <th>Role/Skills</th>
+                            <th>Credits</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3"
+                                        style="width: 40px; height: 40px;">
+                                        JD
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">John Doe</div>
+                                        <div class="text-muted small">john@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="small">Python, Django</div>
+                                <div class="text-muted x-small">Teacher</div>
+                            </td>
+                            <td class="fw-bold text-success">150</td>
+                            <td><span class="badge bg-success">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1" title="View Profile"><i
+                                        class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-danger" title="Block User"><i
+                                        class="bi bi-slash-circle"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3"
+                                        style="width: 40px; height: 40px;">
+                                        AS
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Alice Smith</div>
+                                        <div class="text-muted small">alice@example.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="small">HTML, CSS</div>
+                                <div class="text-muted x-small">Learner</div>
+                            </td>
+                            <td class="fw-bold text-primary">45</td>
+                            <td><span class="badge bg-warning text-dark">Warning</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1" title="View Profile"><i
+                                        class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-danger" title="Block User"><i
+                                        class="bi bi-slash-circle"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-danger rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-3"
+                                        style="width: 40px; height: 40px;">
+                                        EB
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Evil Bot</div>
+                                        <div class="text-muted small">bot@spam.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="small">-</div>
+                                <div class="text-muted x-small">-</div>
+                            </td>
+                            <td class="fw-bold text-muted">0</td>
+                            <td><span class="badge bg-danger">Blocked</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-secondary me-1" title="View Profile"><i
+                                        class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-success" title="Unblock User"><i
+                                        class="bi bi-check-circle"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white py-3">
+            <nav aria-label="Page navigation example">
+                <ul class="pagination pagination-sm justify-content-end mb-0">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+{% endblock %}

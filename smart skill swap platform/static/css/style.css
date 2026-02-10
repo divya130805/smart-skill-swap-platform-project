@@ -1,0 +1,90 @@
+:root {
+    --primary-color: #9370DB;
+    /* Medium Purple - Lighter than Slate Blue */
+    --secondary-color: #E6E6FA;
+    /* Lavender */
+    --accent-color: #6A5ACD;
+    /* Slate Blue */
+    --text-color: #333;
+    --bg-color: #F8F8FF;
+    /* Ghost White */
+    --card-bg: #FFFFFF;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Lavender Theme Overrides */
+.navbar {
+    background-color: var(--primary-color) !important;
+}
+
+.navbar-brand,
+.nav-link {
+    color: white !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.bg-lavender {
+    background-color: var(--secondary-color);
+}
+
+.text-primary-custom {
+    color: var(--primary-color);
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.hero-section {
+    background: linear-gradient(rgba(40, 40, 70, 0.7), rgba(40, 40, 70, 0.7)), url('https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-section h1,
+.hero-section p,
+.hero-section .text-primary-custom,
+.hero-section .text-dark {
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.credit-badge {
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+    font-weight: bold;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+footer {
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    padding: 20px 0;
+    margin-top: 50px;
+}

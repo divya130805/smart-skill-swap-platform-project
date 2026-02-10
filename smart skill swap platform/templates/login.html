@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-lavender text-center py-4 border-0">
+                    <h3 class="fw-bold text-primary-custom mb-0">Welcome Back</h3>
+                </div>
+                <div class="card-body p-4 bg-white">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label text-muted">Email or Username</label>
+                            <input type="text" class="form-control form-control-lg bg-light" id="id_username"
+                                name="username" required placeholder="name@example.com">
+                        </div>
+                        <div class="mb-4">
+                            <label for="id_password" class="form-label text-muted">Password</label>
+                            <input type="password" class="form-control form-control-lg bg-light" id="id_password"
+                                name="password" required placeholder="******">
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg shadow-sm">Login</button>
+                        </div>
+                        <div class="text-center">
+                            <p class="mb-0 text-muted">New here? <a href="{% url 'register' %}"
+                                    class="text-decoration-none fw-bold">Create an account</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

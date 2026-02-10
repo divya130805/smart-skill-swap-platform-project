@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="fw-bold text-primary-custom">Admin Dashboard</h2>
+            <p class="text-muted">Platform overview and statistics.</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <h5 class="card-title text-white-50 text-uppercase fw-bold small">Total Users</h5>
+                    <div class="display-4 fw-bold mb-2">1,250</div>
+                    <i class="bi bi-people-fill fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <h5 class="card-title text-white-50 text-uppercase fw-bold small">Total Skills</h5>
+                    <div class="display-4 fw-bold mb-2">450</div>
+                    <i class="bi bi-lightbulb-fill fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-warning text-dark border-0 shadow-sm h-100">
+                <div class="card-body p-4 text-center">
+                    <h5 class="card-title text-black-50 text-uppercase fw-bold small">Sessions Completed</h5>
+                    <div class="display-4 fw-bold mb-2">3,892</div>
+                    <i class="bi bi-check-circle-fill fs-1 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">Recent Signups</h5>
+                    <a href="{% url 'user_management' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">User</th>
+                                <th>Email</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4 fw-bold">new_student_99</td>
+                                <td>student99@example.com</td>
+                                <td class="text-muted small">2 mins ago</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-bold">python_guru</td>
+                                <td>guru@example.com</td>
+                                <td class="text-muted small">1 hour ago</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-bold">web_dev_alice</td>
+                                <td>alice@example.com</td>
+                                <td class="text-muted small">3 hours ago</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 fw-bold">Recent Skills Added</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Skill</th>
+                                <th>Added By</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4 fw-bold">Advanced React Patterns</td>
+                                <td>frontend_wiz</td>
+                                <td><span class="badge bg-secondary">Advanced</span></td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-bold">Intro to Machine Learning</td>
+                                <td>ai_researcher</td>
+                                <td><span class="badge bg-success">Beginner</span></td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-bold">Guitar for Beginners</td>
+                                <td>music_lover</td>
+                                <td><span class="badge bg-success">Beginner</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

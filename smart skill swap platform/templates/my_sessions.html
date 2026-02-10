@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}My Sessions{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="fw-bold text-primary-custom mb-4">My Sessions</h2>
+
+    <ul class="nav nav-pills mb-4" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-4" id="pills-upcoming-tab" data-bs-toggle="pill"
+                data-bs-target="#pills-upcoming" type="button" role="tab">Upcoming</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4" id="pills-history-tab" data-bs-toggle="pill"
+                data-bs-target="#pills-history" type="button" role="tab">History</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent">
+        <!-- Upcoming Sessions (Learning) -->
+        <div class="tab-pane fade show active" id="pills-upcoming" role="tabpanel">
+            {% for session in learning_sessions %}
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center text-muted">
+                            <div class="fw-bold fs-4">{{ session.scheduled_time|date:"d" }}</div>
+                            <div class="small">{{ session.scheduled_time|date:"M Y" }}</div>
+                            <div class="fw-bold">{{ session.scheduled_time|date:"H:i" }}</div>
+                        </div>
+                        <div class="col-md-5">
+                            <h5 class="fw-bold mb-1">{{ session.skill.name }}</h5>
+                            <p class="mb-1"><span class="badge bg-primary">Learning</span> with <span class="fw-bold">{{
+                                    session.teacher.username }}</span></p>
+                            <p class="text-muted small mb-0">Status:
+                                {% if session.status == 'Pending' %}
+                                <span class="badge bg-warning text-dark">{{ session.status }}</span>
+                                {% elif session.status == 'Approved' %}
+                                <span class="badge bg-success">{{ session.status }}</span>
+                                {% else %}
+                                <span class="badge bg-secondary">{{ session.status }}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-5 text-end">
+                            {% if session.status == 'Approved' %}
+                            <div class="alert alert-light border d-inline-block mb-0 py-2 px-3 small">
+                                <i class="bi bi-link-45deg me-1"></i>
+                                <a href="{{ session.link|default:'#' }}" class="text-decoration-none fw-bold"
+                                    target="_blank">{{ session.link|default:'Link pending' }}</a>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary btn-sm ms-2" data-bs-toggle="modal"
+                                data-bs-target="#completeModal{{ session.id }}">
+                                Mark as Completed
+                            </button>
+
+                            <!-- Modal for this session -->
+                            <div class="modal fade" id="completeModal{{ session.id }}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Confirm Completion</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body text-start">
+                                            Are you sure the session "{{ session.skill.name }}" has been completed?
+                                            <br><br>
+                                            <span class="text-danger fw-bold">Note:</span> Credits will be transferred
+                                            immediately.
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Close</button>
+                                            <a href="{% url 'mark_completed' session.id %}" class="btn btn-success">Yes,
+                                                Completed</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <span class="text-muted small fst-italic me-3">Waiting for approval</span>
+                            <button class="btn btn-outline-danger btn-sm">Cancel</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted col-12 py-5">No upcoming learning sessions.</p>
+            {% endfor %}
+        </div>
+
+        <!-- History Sessions (Teaching & Completed) -->
+        <div class="tab-pane fade" id="pills-history" role="tabpanel">
+            <!-- Teaching Sessions -->
+            {% for session in teaching_sessions %}
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center text-muted">
+                            <div class="fw-bold fs-4">{{ session.scheduled_time|date:"d" }}</div>
+                            <div class="small">{{ session.scheduled_time|date:"M Y" }}</div>
+                            <div class="fw-bold">{{ session.scheduled_time|date:"H:i" }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="fw-bold mb-1">{{ session.skill.name }}</h5>
+                            <p class="mb-1"><span class="badge bg-success">Teaching</span> with <span class="fw-bold">{{
+                                    session.student.username }}</span></p>
+                            <p class="text-muted small mb-0">Status: <span class="badge bg-info text-dark">{{
+                                    session.status }}</span></p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            {% if session.status == 'Completed' %}
+                            <span class="fw-bold text-success">+ 1 Credit Earned</span>
+                            {% elif session.status == 'Pending' %}
+                            <button class="btn btn-sm btn-outline-success">Approve</button>
+                            <button class="btn btn-sm btn-outline-danger">Reject</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted col-12 py-5">No teaching history yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- End Container -->
+{% endblock %}

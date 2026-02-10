@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center text-white">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3 text-primary-custom">Smart Skill Swap Platform</h1>
+        <p class="lead mb-4 text-dark fs-3">“Learn by Teaching. Teach by Learning.”</p>
+        <p class="mb-5 text-dark fs-5">
+            A community-driven platform where you can exchange skills without any currency.<br>
+            Earn credits by teaching, spend credits by learning.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg px-5 py-3 shadow">Get Started</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-5 py-3 shadow">Login</a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center text-primary-custom mb-5">How It Works</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-person-video3 text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4 class="card-title">1. Teach a Skill</h4>
+                        <p class="card-text text-muted">Create a profile, list your skills, and conduct sessions via
+                            Zoom/Meet to earn credits.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-coin text-warning mb-3" style="font-size: 3rem;"></i>
+                        <h4 class="card-title">2. Earn Credits</h4>
+                        <p class="card-text text-muted">Every session you teach adds credits to your balance. No money
+                            involved!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-book text-success mb-3" style="font-size: 3rem;"></i>
+                        <h4 class="card-title">3. Learn New Skills</h4>
+                        <p class="card-text text-muted">Use your credits to book sessions with other experts and learn
+                            something new.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

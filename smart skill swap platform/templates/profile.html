@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body text-center p-4">
+                    <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold mb-3"
+                        style="width: 100px; height: 100px; font-size: 2.5rem;">
+                        {{ user.username|slice:":1"|upper }}
+                    </div>
+                    <h4 class="fw-bold mb-1">{{ user.username }}</h4>
+                    <p class="text-muted mb-2">Python Developer</p>
+                    <div class="mb-3">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <i class="bi bi-star-half text-warning"></i>
+                        <span class="fw-bold ms-1">4.5</span> <span class="text-muted">(12 Reviews)</span>
+                    </div>
+                    <button class="btn btn-outline-primary w-100">Edit Profile</button>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Stats</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Sessions Completed</span>
+                        <span class="fw-bold">24</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Skills Listed</span>
+                        <span class="fw-bold">5</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Member Since</span>
+                        <span class="fw-bold">Jan 2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">About</h5>
+                    <p class="text-muted">
+                        Passionate Python developer with a love for teaching and learning. Currently working on Django
+                        projects and exploring AI/ML.
+                        Always open to skill swaps and collaborative learning sessions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">Skills & Academics</h5>
+                        <button class="btn btn-sm btn-outline-primary">Add New</button>
+                    </div>
+
+                    <h6 class="text-primary-custom fw-bold mt-4 mb-3">Skills</h6>
+                    <span class="badge bg-lavender text-primary-custom fs-6 me-2 mb-2 p-2">Python (Advanced)</span>
+                    <span class="badge bg-lavender text-primary-custom fs-6 me-2 mb-2 p-2">Django (Intermediate)</span>
+                    <span class="badge bg-lavender text-primary-custom fs-6 me-2 mb-2 p-2">SQL (Beginner)</span>
+
+                    <h6 class="text-primary-custom fw-bold mt-4 mb-3">Academics</h6>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-2"><i class="bi bi-mortarboard-fill me-2"></i> B.Tech Computer Science (2022-2026)
+                        </li>
+                    </ul>
+
+                    <h6 class="text-primary-custom fw-bold mt-4 mb-3">Achievements</h6>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-2"><i class="bi bi-trophy-fill me-2 bg-gradient"></i> Best Coder 2024 Hackathon
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">Posts / Blogs</h5>
+                        <button class="btn btn-sm btn-outline-primary">Create Post</button>
+                    </div>
+                    <div class="border-bottom pb-3 mb-3">
+                        <h6 class="fw-bold">My Journey with Django</h6>
+                        <p class="text-muted small mb-1">Posted on Feb 5, 2026</p>
+                        <p class="mb-0">Django makes web development so fast and secure. Here are my top tips for
+                            beginners...</p>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold">Why Peer Learning Works</h6>
+                        <p class="text-muted small mb-1">Posted on Jan 20, 2026</p>
+                        <p class="mb-0">Learning from peers helps solidify concepts better than just watching
+                            tutorials...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

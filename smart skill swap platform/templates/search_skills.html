@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Find Skills{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-md-8 mx-auto text-center">
+            <h2 class="fw-bold text-primary-custom mb-3">Find a Skill to Learn</h2>
+            <p class="text-muted mb-4">Search for skills and connect with experts willing to teach you.</p>
+
+            <form class="d-flex shadow-sm rounded-pill p-1 bg-white border">
+                <input class="form-control border-0 rounded-pill ps-4 py-2" type="search"
+                    placeholder="What do you want to learn? (e.g. Python, Guitar, Cooking)" aria-label="Search">
+                <button class="btn btn-primary rounded-pill px-4" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Filter Sidebar -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Filters</h5>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-muted">Skill Level</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="levelAll" checked>
+                            <label class="form-check-label" for="levelAll">All Levels</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="levelBeg">
+                            <label class="form-check-label" for="levelBeg">Beginner</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="levelInt">
+                            <label class="form-check-label" for="levelInt">Intermediate</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="levelAdv">
+                            <label class="form-check-label" for="levelAdv">Advanced</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-muted">Minimum Rating</label>
+                        <select class="form-select form-select-sm">
+                            <option value="0">Any Rating</option>
+                            <option value="4">4 Stars & Up</option>
+                            <option value="3">3 Stars & Up</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary w-100 btn-sm">Apply Filters</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div class="col-md-9">
+            <h5 class="mb-3 fw-bold">
+                {% if query %}
+                Results for "{{ query }}"
+                {% else %}
+                All Skills
+                {% endif %}
+            </h5>
+
+            {% for skill in skills %}
+            <div class="card border-0 shadow-sm mb-3">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold"
+                                style="width: 70px; height: 70px; font-size: 1.5rem;">
+                                {{ skill.user.username|slice:":2"|upper }}
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <h5 class="fw-bold mb-1">{{ skill.user.username }}</h5>
+                            <p class="text-primary-custom mb-1 fw-bold">Teaches: {{ skill.name }} ({{ skill.level }})
+                            </p>
+                            <p class="text-muted small mb-2">{{ skill.description }}</p>
+                            <div class="mb-0">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="fw-bold">New</span> <span class="text-muted small">(0 sessions)</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-end">
+                            <a href="{% url 'book_session' skill.id %}" class="btn btn-primary w-100 mb-2">Book
+                                Session</a>
+                            <a href="#" class="btn btn-outline-secondary w-100 btn-sm">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center py-5">
+                <p class="text-muted">No skills found matching your criteria.</p>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

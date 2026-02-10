@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Session{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg rounded-3">
+                <div class="card-header bg-lavender py-4 border-0">
+                    <h3 class="fw-bold text-primary-custom mb-0 text-center">Book a Session</h3>
+                </div>
+                <div class="card-body p-5">
+
+                    <!-- Teacher Summary -->
+                    <div class="d-flex align-items-center mb-4 p-3 bg-light rounded">
+                        <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center text-white fw-bold me-3"
+                            style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            {{ skill.user.username|slice:":2"|upper }}
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">{{ skill.user.username }}</h5>
+                            <p class="text-muted mb-0 small">{{ skill.name }} ({{ skill.level }})</p>
+                        </div>
+                        <div class="ms-auto text-end">
+                            <span class="badge bg-primary fs-6">5 Credits / Hour</span>
+                        </div>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Select Date & Time</label>
+                            <input type="datetime-local" name="scheduled_time" class="form-control form-control-lg"
+                                required>
+                            <div class="form-text">Choose a slot that works for you. The teacher will confirm.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Message to Teacher</label>
+                            <textarea class="form-control" rows="3"
+                                placeholder="Hi, I'd like to learn about lists and dictionaries..."></textarea>
+                        </div>
+
+                        <div class="alert alert-info d-flex align-items-center">
+                            <i class="bi bi-info-circle-fill me-2 fs-4"></i>
+                            <div>
+                                You will be charged <strong>5 Credits</strong> once the session is completed.
+                                <br> The meeting will be held via <strong>Google Meet</strong> or <strong>Zoom</strong>.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                            Confirm Booking
+                        </button>
+                        <a href="{% url 'search_skills' %}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Success Modal Placeholder for finding flow -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center pb-5">
+                <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                <h3 class="fw-bold mt-3">Request Sent!</h3>
+                <p class="text-muted">Currently awaiting approval from the teacher.<br>You can check the status in 'My
+                    Sessions'.</p>
+                <a href="{% url 'my_sessions' %}" class="btn btn-primary px-4 mt-2">Go to My Sessions</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
